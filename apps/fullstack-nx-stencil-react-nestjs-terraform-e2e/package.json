@@ -1,0 +1,10 @@
+{
+  "name": "@fullstack-nx-stencil-react-nestjs-terraform/fullstack-nx-stencil-react-nestjs-terraform-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@fullstack-nx-stencil-react-nestjs-terraform/fullstack-nx-stencil-react-nestjs-terraform"
+    ]
+  }
+}
