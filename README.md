@@ -1,82 +1,144 @@
-# FullstackNxStencilReactNestjsTerraform
+# Full-Stack Monorepo: NX + Stencil + React + NestJS + GraphQL + Terraform
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+This project demonstrates a modern full-stack application using a monorepo architecture with NX, combining Stencil web components, React frontend, NestJS backend with GraphQL, and Terraform for infrastructure management.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is almost ready ✨.
+## 🏗️ Architecture Overview
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/tutorials/react-monorepo-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
-
-## Finish your CI setup
-
-[Click here to finish setting up your workspace!](https://cloud.nx.app/connect/OeEJ3oe1Mz)
-
-
-## Run tasks
-
-To run the dev server for your app, use:
-
-```sh
-npx nx serve fullstack-nx-stencil-react-nestjs-terraform
+```
+├── apps/
+│   ├── frontend (React)
+│   ├── backend (NestJS + GraphQL)
+│   └── e2e-tests (Cypress)
+├── libs/
+│   ├── shared-ui (Stencil Components)
+│   └── common (Shared Types/Utils)
+└── infrastructure/
+    └── terraform/
 ```
 
-To create a production bundle:
+## 🚀 Technologies Used
 
-```sh
-npx nx build fullstack-nx-stencil-react-nestjs-terraform
+### Monorepo Management (NX)
+- [NX Documentation](https://nx.dev/getting-started/intro)
+- [NX React Tutorial](https://nx.dev/react-tutorial/1-code-generation)
+- [NX Workspace Structure](https://nx.dev/concepts/more-concepts/folder-structure)
+- [NX Module Boundaries](https://nx.dev/concepts/semantic-versioning)
+
+### Frontend
+#### React
+- [React Documentation](https://react.dev/)
+- [React with TypeScript](https://react.dev/learn/typescript)
+- Project Setup: `apps/frontend/`
+
+#### Stencil Components
+- [Stencil Documentation](https://stenciljs.com/docs/introduction)
+- [Stencil Components in React](https://stenciljs.com/docs/react)
+- [Component Lifecycle](https://stenciljs.com/docs/component-lifecycle)
+- Location: `libs/shared-ui/`
+
+### Backend
+#### NestJS with GraphQL
+- [NestJS Documentation](https://docs.nestjs.com/)
+- [NestJS GraphQL Guide](https://docs.nestjs.com/graphql/quick-start)
+- [Apollo Server](https://www.apollographql.com/docs/apollo-server/)
+- Code-First Approach Implementation
+- Location: `apps/backend/`
+
+### Infrastructure
+#### Terraform
+- [Terraform Documentation](https://developer.hashicorp.com/terraform/docs)
+- [AWS Provider Guide](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
+- [Terraform Best Practices](https://developer.hashicorp.com/terraform/cloud-docs/recommended-practices)
+- Location: `infrastructure/terraform/`
+
+## 🛠️ Development Setup
+
+1. **Clone the Repository**
+   ```bash
+   git clone https://github.com/AnjaniTharayil/fullstack-nx-stencil-react-nestjs-terraform.git
+   cd fullstack-nx-stencil-react-nestjs-terraform
+   ```
+
+2. **Install Dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Start Development Servers**
+   ```bash
+   # Start React frontend
+   nx serve frontend
+
+   # Start NestJS backend
+   nx serve backend
+
+   # Run Stencil build in watch mode
+   nx build shared-ui --watch
+   ```
+
+## 📝 Project Implementation Steps
+
+### 1. NestJS + GraphQL Setup
+- [x] Install dependencies (@nx/nest, @nestjs/graphql, @nestjs/apollo)
+- [ ] Create NestJS application
+- [ ] Configure GraphQL module
+- [ ] Create basic schema and resolver
+
+### 2. Core API Development
+- [ ] Define data models/entities
+- [ ] Implement CRUD resolvers
+- [ ] Add input validation
+- [ ] Set up database connection
+- [ ] Write unit tests
+
+### 3. Stencil Components
+- [ ] Create Stencil library
+- [ ] Build base components
+- [ ] Implement testing
+- [ ] Add Storybook documentation
+
+### 4. React Integration
+- [ ] Import Stencil components
+- [ ] Set up Apollo Client
+- [ ] Implement state management
+- [ ] Create data fetching hooks
+
+### 5. Infrastructure Setup
+- [ ] Create Terraform configurations
+- [ ] Set up AWS resources
+- [ ] Configure CI/CD pipeline
+- [ ] Create deployment scripts
+
+## 🧪 Testing
+
+```bash
+# Unit Tests
+nx test frontend
+nx test backend
+nx test shared-ui
+
+# E2E Tests
+nx e2e frontend-e2e
 ```
 
-To see all available targets to run for a project, run:
+## 📚 Learning Documentation
 
-```sh
-npx nx show project fullstack-nx-stencil-react-nestjs-terraform
-```
+This project includes detailed learning documentation for each technology. You can find them in the `docs` directory:
 
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
+- [NX Monorepo Setup and Management](docs/1-nx-monorepo.md)
+- [Stencil Component Development](docs/2-stencil-components.md)
+- [NestJS and GraphQL Implementation](docs/3-nestjs-graphql.md)
+- [Terraform and AWS Infrastructure](docs/4-terraform-aws.md)
 
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Add new projects
-
-While you could add new projects to your workspace manually, you might want to leverage [Nx plugins](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) and their [code generation](https://nx.dev/features/generate-code?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) feature.
-
-Use the plugin's generator to create new projects.
-
-To generate a new application, use:
-
-```sh
-npx nx g @nx/react:app demo
-```
-
-To generate a new library, use:
-
-```sh
-npx nx g @nx/react:lib mylib
-```
-
-You can use `npx nx list` to get a list of installed plugins. Then, run `npx nx list <plugin-name>` to learn about more specific capabilities of a particular plugin. Alternatively, [install Nx Console](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) to browse plugins and generators in your IDE.
-
-[Learn more about Nx plugins &raquo;](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) | [Browse the plugin registry &raquo;](https://nx.dev/plugin-registry?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+Each documentation file contains:
+- Key concepts and explanations
+- Code examples and best practices
+- Personal learning notes template
+- Useful resources and links
+- Daily progress tracking
 
 
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## 👤 Author
 
-## Install Nx Console
+Anjani Tharayil
 
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
-
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Useful links
-
-Learn more:
-
-- [Learn more about this workspace setup](https://nx.dev/getting-started/tutorials/react-monorepo-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-And join the Nx community:
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
